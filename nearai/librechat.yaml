@@ -4,13 +4,13 @@
 #
 # Any custom endpoint whose baseURL is cloud-api.near.ai goes through the NEAR AI
 # inference SDK: the Gateway and model TEE are attested before each request,
-# prompts are encrypted to the model TEE, and every reply's signature is checked
-# and saved on the message (shown as a shield next to the reply).
+# prompts are encrypted to the model TEE, and each reply's signature is checked
+# and saved on the message (shown as a proof tag under the reply).
 version: 1.3.17
 cache: true
 
 interface:
-  customWelcome: 'Confidential chat on NEAR AI. Every reply is verified.'
+  customWelcome: 'Confidential chat on NEAR AI. Replies show what was checked.'
   modelSelect: true
   parameters: false
   presets: false

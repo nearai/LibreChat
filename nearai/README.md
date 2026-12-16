@@ -6,9 +6,9 @@ Any custom endpoint whose `baseURL` is `cloud-api.near.ai` gets three things:
 
 - **Attestation before every request.** The NEAR AI Gateway and the model's TEE (Intel TDX + NVIDIA GPU) are verified; the result is cached for an hour. If verification fails, the message is not sent.
 - **End-to-end encryption.** Prompts are encrypted to the attested model key, so the NEAR AI Gateway never sees them.
-- **A verified signature on every reply.** The model TEE signs the exact request and response; LibreChat checks the signature and saves it on the message.
+- **A signature check on every reply.** LibreChat checks each reply's signature against the exact request and response bytes and saves the result on the message. The signature comes from the model's TEE or, for some calls, from the attested NEAR AI Gateway, and the reply's tag says which.
 
-Users see this as shields: one in the header for the model, one on each reply. Both link to the NEAR AI Verification Center at https://cloud.near.ai/verify (set with `NEAR_AI_VERIFY_URL`), which re-checks the attestation and the reply signature independently in the browser. A reply link carries its signature receipt in the URL fragment, so the receipt never reaches NEAR AI's servers.
+Users see this in two places: a proof pill in the header for the model, and a proof tag under each reply that names who signed it. Both link to the NEAR AI Verification Center at https://cloud.near.ai/verify (set with `NEAR_AI_VERIFY_URL`), which re-checks the attestation and the reply signature independently in the browser. A reply link carries its signature receipt in the URL fragment, so the receipt never reaches NEAR AI's servers.
 
 The NEAR AI changes live on the `nearai-attestation` branch. This folder holds the deployment config:
 
